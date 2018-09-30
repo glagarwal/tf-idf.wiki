@@ -30,6 +30,7 @@
 * Install Java
   ```
   sudo apt-get install default-jdk
+  java -version
   ```
 * Configure SSH
   * If ssh is not installed on your machine then
