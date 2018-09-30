@@ -1,4 +1,4 @@
-# For a Linux system
+# For a Ubuntu Linux system
 ## Prerequisite
 (you may skip this and directly go to [hadoop installation](#hadoop-installation))
 * check user by the command `whoami`, if not root then change to the root user:
@@ -147,7 +147,7 @@
   ```bash
   vim /usr/local/hadoop/etc/hadoop/yarn-site.xml
   ```
-  Add the following snippets between the <configuration> ... </configuration> tags
+  Add the following snippets between the \<configuration\> ... \</configuration\> tags
   ```xml
   <property>
     <name>yarn.nodemanager.aux-services</name>
@@ -162,7 +162,7 @@
   ```bash
   vim /usr/local/hadoop/etc/hadoop/core-site.xml
   ```
-  Add the following snippets between the <configuration> ... </configuration> tags
+  Add the following snippets between the \<configuration\> ... \</configuration\> tags
   ```xml
   <property>
     <name>hadoop.tmp.dir</name>
@@ -185,7 +185,7 @@
   ```bash
   cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml
   ```
-  Add the following snippets between the <configuration> ... </configuration> tags
+  Add the following snippets between the \<configuration\> ... \</configuration\> tags
   ```xml
   <property>
     <name>mapreduce.framework.name</name>
@@ -222,7 +222,7 @@
   ```bash
   cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml
   ```
-  Add the following snippets between the <configuration> ... </configuration> tags
+  Add the following snippets between the \<configuration\> ... \</configuration\> tags
   ```xml
   <property>
     <name>dfs.replication</name>
