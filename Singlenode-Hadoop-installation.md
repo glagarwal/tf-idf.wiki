@@ -281,4 +281,40 @@ Eg: If you don't see datanode running,then you should look into `/usr/local/hado
   * ResourceManager - `http://localhost:8088`
   * MapReduce Job History server - `http://localhost:19888`
 
+## Running a MapReduce job
+* First we copy data files from local file system to HDFS.
+  ```bash
+  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -copyFromLocal /tmp/dataFiles /user/hduser/dataFiles
+  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -ls /user/hduser
+  Found 1 items
+  drwxr-xr-x   - hduser supergroup          0 2018-05-08 17:40 /user/hduser/dataFiles
+  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -ls /user/hduser/dataFiles
+  Found 3 items
+  -rw-r--r--   3 hduser supergroup     674566 2011-03-10 11:38 /user/hduser/dataFiles/pg20417.txt
+  -rw-r--r--   3 hduser supergroup    1573112 2011-03-10 11:38 /user/hduser/dataFiles/pg4300.txt
+  -rw-r--r--   3 hduser supergroup    1423801 2011-03-10 11:38 /user/hduser/dataFiles/pg5000.txt
+  ```
+* now we run our job
+  ```bash
+  $ hadoop jar <your-job-file-goes-here>.jar
+  ```
+  To run the WordCount example job
+    ```bash
+    $ hadoop jar hadoop*examples*.jar wordcount /user/hduser/dataFiles /user/hduser/file-output
+    ```
+* Retrieve results from HDFS to local fs
+  ```bash
+  $ mkdir /tmp/hd-output   #makes a directory in local fs
+  $ hadoop dfs -getmerge /user/hduser/file-output /tmp/hd-output
+  ```
+
+
 # For MacOS
+
+
+# References
+* [Running Hadoop On Ubuntu Linux - Single-Node Cluster](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-single-node-cluster/)
+* [Youtube video for Single Node Hadoop installation on Ubuntu](https://www.youtube.com/watch?v=f6cuNc5S7L0)
+* [Running Hadoop On Ubuntu Linux - Multi-Node Cluster](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
+* [Youtube video for Multi Node Hadoop installation on Ubuntu](https://www.youtube.com/watch?v=RWzJoTWv9M4) 
+* [mac]()
