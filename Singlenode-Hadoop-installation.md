@@ -1,5 +1,6 @@
 # For a Linux system
 ## Prerequisite
+(you may skip this and directly go to [hadoop installation](#hadoop-installation))
 * check user by the command `whoami`, if not root then change to the root user:
   ```bash
   sudo su
