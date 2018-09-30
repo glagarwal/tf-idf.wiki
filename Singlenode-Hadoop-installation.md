@@ -27,6 +27,10 @@
   ```
   Press ctrl+x
 * Login to the system as `hduser`.
+* Install Java
+  ```
+  sudo apt-get install default-jdk
+  ```
 * Configure SSH
   * If ssh is not installed on your machine then
     ```bash
