@@ -271,6 +271,10 @@ Eg: If you don't see datanode running,then you should look into `/usr/local/hado
    ```bash
    $ hdfs dfs -mkdir -p /user/hduser
    ```
+* Stop daemons with
+  ```bash
+  $ stop-all.sh
+  ```
 
 * Web interfaces:
   * NameNode - `http://localhost:50070`
