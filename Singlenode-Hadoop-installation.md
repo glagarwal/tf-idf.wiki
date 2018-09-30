@@ -27,6 +27,7 @@
   ```
   Press ctrl+x
 * Login to the system as `hduser`.
+* Configure SSH
   * If ssh is not installed on your machine then
     ```bash
     sudo apt-get install openssh-server
