@@ -162,7 +162,6 @@
   ```
   Add the following snippets between the <configuration> ... </configuration> tags
   ```xml
-  <!-- conf/core-site.xml -->
   <property>
     <name>hadoop.tmp.dir</name>
     <value>/app/hadoop/tmp</value>
@@ -184,14 +183,19 @@
   ```bash
   cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml
   ```
+  Add the following snippets between the <configuration> ... </configuration> tags
   ```xml
   <property>
     <name>mapreduce.framework.name</name>
     <value>yarn</value>  
   </property>
+  <property>
+    <name>mapreduce.jobhistory.address</name>
+    <value>localhost:10020</value>
+  </property>
   ```
+  or
   ```xml
-  <!-- conf/mapred-site.xml -->
   <property>
     <name>mapred.job.tracker</name>
     <value>localhost:54311</value>
@@ -201,8 +205,76 @@
     </description>
   </property>
   ```
+* create directory where hadoop will store its work.
+  ```bash
+  $ sudo mkdir -p /usr/local/hadoop/yarn_data/hdfs/namenode
+  $ sudo mkdir -p /usr/local/hadoop/yarn_data/hdfs/datanode
 
+  $ sudo chmod 777 /usr/local/hadoop/yarn_data/hdfs/namenode
+  $ sudo chmod 777 /usr/local/hadoop/yarn_data/hdfs/datanode
 
+  $ sudo chown -R hduser:hadoop /usr/local/hadoop/yarn_data/hdfs/namenode
+  $ sudo chown -R hduser:hadoop /usr/local/hadoop/yarn_data/hdfs/datanode
+  ```
+* Update hdfs-site.xml
+  ```bash
+  cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml
+  ```
+  Add the following snippets between the <configuration> ... </configuration> tags
+  ```xml
+  <property>
+    <name>dfs.replication</name>
+    <value>1</value>
+    <description>Default block replication.
+    The actual number of replications can be specified when the file is created.
+    The default is used if replication is not specified in create time.
+    </description>
+  </property>
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>file:/usr/local/hadoop/yarn_data/hdfs/namenode</value>
+  </property>
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>file:/usr/local/hadoop/yarn_data/hdfs/datanode</value>
+  </property>
+  ```
+* Formatting the namenode
+  Open a new terminal
+  ```bash
+  $ hadoop namenode -format
+  ```
+## Starting Hadoop cluster
+* Test your cluster
+  ```bash
+  start-all.sh
+  ```
+  or
+  ```bash
+  $ start-dfs.sh              #Type Yes if anything asked
+  $ start-yarn.sh
+  $ mr-jobhistory-daemon.sh start historyserver
+  ```
+* Checking whether the Hadoop processes are running
+  ```bash
+  jps
+  ```
+  (Note: If you see any of the daemon not running, you can visit the log files to figure out the problem.The log files are located at `/usr/local/hadoop/logs`.
+Eg: If you don't see datanode running,then you should look into `/usr/local/hadoop/logs/hadoop-hduser-datanode-ubuntu.log` and it should help you to debug the problem.)
+* Check if home folder is created or not in hdfs
+  ```bash
+  $ hadoop fs -ls
+  # or
+  $ hdfs dfs -ls
+  ```
+  If you get an error or not found then
+   ```bash
+   $ hdfs dfs -mkdir -p /user/hduser
+   ```
 
+* Web interfaces:
+  * NameNode - `http://localhost:50070`
+  * ResourceManager - `http://localhost:8088`
+  * MapReduce Job History server - `http://localhost:19888`
 
 # For MacOS
