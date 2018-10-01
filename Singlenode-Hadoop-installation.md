@@ -251,69 +251,6 @@
   ```bash
   $ hadoop namenode -format
   ```
-## Starting Hadoop cluster
-* Test your cluster
-  ```bash
-  start-all.sh
-  ```
-  or
-  ```bash
-  $ start-dfs.sh              #Type Yes if anything asked
-  $ start-yarn.sh
-  $ mr-jobhistory-daemon.sh start historyserver
-  ```
-* Checking whether the Hadoop processes are running
-  ```bash
-  jps
-  ```
-  (Note: If you see any of the daemon not running, you can visit the log files to figure out the problem.The log files are located at `/usr/local/hadoop/logs`.
-Eg: If you don't see datanode running,then you should look into `/usr/local/hadoop/logs/hadoop-hduser-datanode-ubuntu.log` and it should help you to debug the problem.)
-* Check if home folder is created or not in hdfs
-  ```bash
-  $ hadoop fs -ls
-  # or
-  $ hdfs dfs -ls
-  ```
-  If you get an error or not found then
-   ```bash
-   $ hdfs dfs -mkdir -p /user/hduser
-   ```
-* Stop daemons with
-  ```bash
-  $ stop-all.sh
-  ```
-
-* Web interfaces:
-  * NameNode - `http://localhost:50070`
-  * ResourceManager - `http://localhost:8088`
-  * MapReduce Job History server - `http://localhost:19888`
-
-## Running a MapReduce job
-* First we copy data files from local file system to HDFS.
-  ```bash
-  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -copyFromLocal /tmp/dataFiles /user/hduser/dataFiles
-  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -ls /user/hduser
-  Found 1 items
-  drwxr-xr-x   - hduser supergroup          0 2018-05-08 17:40 /user/hduser/dataFiles
-  hduser@ubuntu:/usr/local/hadoop$ hadoop dfs -ls /user/hduser/dataFiles
-  Found 3 items
-  -rw-r--r--   3 hduser supergroup     674566 2011-03-10 11:38 /user/hduser/dataFiles/pg20417.txt
-  -rw-r--r--   3 hduser supergroup    1573112 2011-03-10 11:38 /user/hduser/dataFiles/pg4300.txt
-  -rw-r--r--   3 hduser supergroup    1423801 2011-03-10 11:38 /user/hduser/dataFiles/pg5000.txt
-  ```
-* now we run our job
-  ```bash
-  $ hadoop jar <your-job-file-goes-here>.jar
-  ```
-  To run the WordCount example job
-    ```bash
-    $ hadoop jar hadoop*examples*.jar wordcount /user/hduser/dataFiles /user/hduser/file-output
-    ```
-* Retrieve results from HDFS to local fs
-  ```bash
-  $ mkdir /tmp/hd-output   #makes a directory in local fs
-  $ hadoop dfs -getmerge /user/hduser/file-output /tmp/hd-output
-  ```
 
 
 # For MacOS
