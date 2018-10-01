@@ -39,7 +39,7 @@
     ```
   * Generate SSH key for communication
     ```bash
-    sudo ssh-keygen -t rsa
+    ssh-keygen -t rsa
     ```
     keep on hitting enter till you see a final message
   * copy public key to authorized file and edit permission
