@@ -225,7 +225,7 @@
   ```
 * Update hdfs-site.xml
   ```bash
-  cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml
+  vim /usr/local/hadoop/etc/hadoop/hdfs-site.xml
   ```
   Add the following snippets between the \<configuration\> ... \</configuration\> tags
   ```xml
