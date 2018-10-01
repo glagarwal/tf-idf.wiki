@@ -44,7 +44,7 @@
     keep on hitting enter till you see a final message
   * copy public key to authorized file and edit permission
     ```bash
-    cat ~.ssh/id_rsa.pub>> ~/.ssh/authorized_keys
+    cat ~/.ssh/id_rsa.pub>> ~/.ssh/authorized_keys
     chmod 700 ~/.ssh/authorized_keys
     ```
   * If ssh is not running then start it
