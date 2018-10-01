@@ -94,7 +94,7 @@
   ```bash
   export HADOOP_OPTS= -Djava.net.preferIPv4Stack=true
   export HADOOP_HOME_WARN_SUPPRESS = "TRUE"
-  export JAVA_HOME=/usr/local/java/jdkx.x.x_xx   #put correct version of java
+  export JAVA_HOME= /usr/lib/jvm/default-java      # /usr/local/java/jdkx.x.x_xx   #put correct version of java
   ```
   (Note: In hadoop 2.6, the location is /usr/local/hadoop/conf/hadoop-env.sh)
 * Update $HOME/.bashrc
@@ -118,7 +118,7 @@
   export HADOOP_OPTS="-Djava.library.path=$HADOOP_PREFIX/lib"
 
   # Set JAVA_HOME
-  export JAVA_HOME=/usr/local/java/jdk1.8.0_91     # use the correct jdk version
+  export JAVA_HOME=/usr/lib/jvm/default-java      # /usr/local/java/jdk1.8.0_91     # use the correct jdk version
 
   # Some convenient aliases and functions for running Hadoop-related commands
   unalias fs &> /dev/null
