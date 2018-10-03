@@ -259,8 +259,8 @@
 
 
 # References
+* [Installing standalone Hadoop](https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-18-04)
 * [Running Hadoop On Ubuntu Linux - Single-Node Cluster](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-single-node-cluster/)
 * [Youtube video for Single Node Hadoop installation on Ubuntu](https://www.youtube.com/watch?v=f6cuNc5S7L0)
 * [Running Hadoop On Ubuntu Linux - Multi-Node Cluster](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
 * [Youtube video for Multi Node Hadoop installation on Ubuntu](https://www.youtube.com/watch?v=RWzJoTWv9M4) 
-* [mac]()
