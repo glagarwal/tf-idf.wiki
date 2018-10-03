@@ -13,7 +13,7 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
      ```
      If you see packets being sent and received then they are reachable.
 4. Assign name to these nodes.
-   * 
+    
      ```bash
      sudo vim /etc/hosts
      ```
