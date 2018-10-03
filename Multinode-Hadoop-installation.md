@@ -12,3 +12,9 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
      ping 172.17.152.171
      ```
      If you see packets being sent and received then they are reachable.
+4. Assign name to these nodes.
+   * 
+     ```bash
+     sudo vim /etc/hosts
+     ```
+   * delete any entry, and update with the node name (for ex.: `master` or `slave1`)
