@@ -1,5 +1,5 @@
 ## Starting Hadoop cluster
-* Test your cluster
+* Starting the dfs and yarn (master)
   ```bash
   start-all.sh
   ```
@@ -13,8 +13,27 @@
   ```bash
   jps
   ```
+  * Output On master:
+    ```bash
+    student@vm149:/$ jps
+    3936 NameNode
+    4699 Jps
+    4221 SecondaryNameNode
+    4429 ResourceManager
+    ```
+  * Output On Slaves:
+    ```bash
+    student@vm149:/$ jps
+    2640 Jps
+    2296 DataNode
+    2507 NodeManager
+    ```
   (Note: If you see any of the daemon not running, you can visit the log files to figure out the problem.The log files are located at `/usr/local/hadoop/logs`.
 Eg: If you don't see datanode running,then you should look into `/usr/local/hadoop/logs/hadoop-hduser-datanode-ubuntu.log` and it should help you to debug the problem.)
+* Review the data nodes:
+  ```
+  hdfs dfsadmin -report
+  ```
 * Check if home folder is created or not in hdfs
   ```bash
   $ hadoop fs -ls
