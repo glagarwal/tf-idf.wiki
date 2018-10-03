@@ -6,6 +6,7 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
    * Get IP address of each node using the command `ifconfig`.
      The IP address will be the one listed in front of `inet` (eg.: `inet 172.17.152.170`).
    * try contacting other machines from every machine `ping <IP-address>`
+
      ex.:
      ```bash
      ping 172.17.152.171
