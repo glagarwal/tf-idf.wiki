@@ -84,6 +84,8 @@ Eg: If you don't see datanode running,then you should look into `/usr/local/hado
   To run the WordCount example job
     ```bash
     $ hadoop jar hadoop*examples*.jar wordcount /user/student/input /user/student/output
+    # or
+    $ hadoop jar /usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.8.5.jar wordcount /user/student/input /user/student/output
     ```
 * Retrieve results from HDFS to local fs
   ```bash
