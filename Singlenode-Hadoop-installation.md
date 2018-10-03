@@ -78,25 +78,26 @@
 * Download [Hadoop](https://hadoop.apache.org/releases.html) (hadoop-x.y.z.tar.gz) and save it to hduser/Desktop
 * Move it to /usr/local
   ```bash
-  sudo mv ~Desktop/hadoop-2.7.2.tar.gz /usr/local
+  sudo mv ~Desktop/hadoop-2.8.5.tar.gz /usr/local
   cd usr/local
-  sudo tar -xzvf hadoop-2.7.2.tar.gz
-  sudo rm hadoop-2.7.2.tar.gz
-  sudo ln -s hadoop-2.7.2 hadoop    #this gives the folder an alias, you can directly do cd hadoop
-  sudo chown -R hduser:hadoop hadoop-2.7.2
-  sudo chmod 777 hadoop-2.7.2
+  sudo tar -xzvf hadoop-2.8.5.tar.gz
+  sudo rm hadoop-2.8.5.tar.gz
+  sudo ln -s hadoop-2.8.5 hadoop    #this gives the folder an alias, you can directly do cd hadoop
+  sudo chown -R hduser:hadoop hadoop-2.8.5
+  sudo chmod 777 hadoop-2.8.5
   ```
 * Edit hadoop-env.sh and configure Java
   ```bash
   sudo vim /usr/local/hadoop/etc/hadoop/hadoop-env.sh
   ```
+  run the command `readlink -f /usr/bin/java | sed "s:bin/java::"` to get java path
   and add the following to the end of the file
   ```bash
-  export HADOOP_OPTS= -Djava.net.preferIPv4Stack=true
-  export HADOOP_HOME_WARN_SUPPRESS = "TRUE"
-  export JAVA_HOME= /usr/lib/jvm/default-java      # /usr/local/java/jdkx.x.x_xx   #put correct version of java
+  # export HADOOP_OPTS= -Djava.net.preferIPv4Stack=true
+  # export HADOOP_HOME_WARN_SUPPRESS = "TRUE"
+  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/      # put the path received from the above command.
   ```
-  (Note: In hadoop 2.6, the location is /usr/local/hadoop/conf/hadoop-env.sh)
+  (Note: In hadoop 2.6, the location is /usr/local/hadoop/**conf**/hadoop-env.sh)
 * Update $HOME/.bashrc
   ```bash
   vim ~/.bashrc
@@ -118,7 +119,7 @@
   export HADOOP_OPTS="-Djava.library.path=$HADOOP_PREFIX/lib"
 
   # Set JAVA_HOME
-  export JAVA_HOME=/usr/lib/jvm/default-java      # /usr/local/java/jdk1.8.0_91     # use the correct jdk version
+  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/
 
   # Some convenient aliases and functions for running Hadoop-related commands
   unalias fs &> /dev/null
@@ -139,6 +140,7 @@
 
   # Add Hadoop bin/ directory to PATH
   export PATH=$PATH:$HADOOP_HOME/bin
+  export PATH=$PATH:$HADOOP_HOME/sbin
   ```
 ## Configuring the Hadoop data storage directory
 * create hadoop tmp direcotry for hdfs
