@@ -249,7 +249,7 @@
   </property>
   ```
 * Formatting the namenode
-  Open a new terminal
+  Open a new terminal (Run command `bash` if hadoop command is not found)
   ```bash
   $ hadoop namenode -format
   ```
