@@ -165,3 +165,8 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
     ```
     hdfs namenode -format
     ```
+
+# References
+* [Hadoop Multi-Node Cluster setup](https://data-flair.training/blogs/hadoop-2-6-multinode-cluster-setup/)
+* [Running Hadoop On Ubuntu Linux - Multi-Node Cluster](https://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
+* [Youtube video for Multi Node Hadoop installation on Ubuntu](https://www.youtube.com/watch?v=RWzJoTWv9M4) 
