@@ -61,6 +61,7 @@ Eg: If you don't see datanode running,then you should look into `/usr/local/hado
   $ hadoop dfs -ls /user/hduser
   ```
   **(Note: student is the username here)**
+
   Output:
   ```
   Found 1 items
