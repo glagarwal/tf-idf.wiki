@@ -256,7 +256,7 @@
 
 
 # For MacOS
-
+* Refer this [link](https://isaacchanghau.github.io/post/install_hadoop_mac/)
 
 # References
 * [Installing standalone Hadoop](https://www.digitalocean.com/community/tutorials/how-to-install-hadoop-in-stand-alone-mode-on-ubuntu-18-04)
