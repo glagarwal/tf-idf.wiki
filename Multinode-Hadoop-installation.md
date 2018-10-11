@@ -92,7 +92,9 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
    </property>
    ```
 8. Update yarn-site.xml in all nodes.
+
    (remove all properties of yarn if using hadoop 3.x.x)
+
    `vim /usr/local/hadoop/etc/hadoop/yarn-site.xml`
    ```xml
    <configuration>
@@ -119,7 +121,9 @@ Here is the process given to create a 3 node cluster system (1-Master, 2-slaves)
    </configuration>
    ```
 9. Update mapred-site.xml (in all nodes)
+
    (remove `mapreduce.framework.name` property if using hadoop 3.x.x)
+
    `vim /usr/local/hadoop/etc/hadoop/mapred-site.xml`
    ```xml
    <property>
